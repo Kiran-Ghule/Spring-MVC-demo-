@@ -14,7 +14,7 @@ import org.springframework.boot.actuate.endpoint.jmx.JmxEndpointsSupplier;
 public class Employees {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
     private String name;
     private String email;
