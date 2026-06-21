@@ -2,6 +2,7 @@ package com.example.demo.Services;
 
 import com.example.demo.DTOs.EmployeeDTO;
 import com.example.demo.Entites.Employees;
+import com.example.demo.Exceptions.NotFoundException;
 import com.example.demo.Repositories.EmployeeRepo;
 import jakarta.validation.Valid;
 import org.modelmapper.ModelMapper;
@@ -40,9 +41,8 @@ public class EmpService {
     }
 
     public EmployeeDTO findById(Long id) {
-        Employees employees = employeeRepo.findById(id).orElse(null);
-        if(employees==null)
-            return null;
+        Employees employees = employeeRepo.findById(id).orElseThrow(()->new NotFoundException("Employee not found"));
+
         return modelMapper.map(employees, EmployeeDTO.class);
     }
 
@@ -64,7 +64,7 @@ public class EmpService {
 
     public Boolean deleteById(Long id) {
         if(!isPresent(id))
-        return false;
+         throw  new NotFoundException("Employee not found") ;
 
         employeeRepo.deleteById(id);
         return true;
@@ -72,7 +72,8 @@ public class EmpService {
 
     public EmployeeDTO updateById(Long id, Map<String, Object> map) {
         if(!isPresent(id))
-            return null;
+            throw  new NotFoundException("Employee not found");
+
         Employees emp = employeeRepo.findById(id).get();
         map.forEach( (key,val) -> {
             Field field=ReflectionUtils.findField(Employees.class, key);
