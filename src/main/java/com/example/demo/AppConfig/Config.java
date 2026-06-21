@@ -1,5 +1,6 @@
 package com.example.demo.AppConfig;
 
+import org.modelmapper.ModelMapper;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -7,5 +8,7 @@ import org.springframework.context.annotation.Configuration;
 public class Config {
 
     @Bean
-    public Model
+    public ModelMapper modelMapper() {
+        return new ModelMapper();
+    }
 }
